@@ -70,6 +70,33 @@ def allowed(rule, spec):
             return False
     return True
 
+# Volcengine uses shared API/CDN suffixes in both domestic and overseas regions.
+# Scope ChinaDirect to reviewed Mainland service/tenant branches. Do not accept
+# a broad parent from an upstream China list, even if it arrives later.
+VOLCENGINE_SHARED_ROOTS = (
+    "volcengineapi.com", "volcengine-api.com", "volcvideo.com",
+    "vecdnlb.com", "vedcdnlb.com", "volcfcdndvs.com", "bytelb.com",
+)
+VOLCENGINE_DOMESTIC_SUFFIXES = (
+    "cn-beijing.volcengineapi.com", "cn-shanghai.volcengineapi.com", "cn-guangzhou.volcengineapi.com",
+    "cn-beijing.volcengine-api.com", "cn-shanghai.volcengine-api.com", "cn-guangzhou.volcengine-api.com",
+    "vod.cn-north-1.volcvideo.com",
+    "feishu.cn.ct.c.vecdnlb.com", "toutiaoapi.com.ct.c.vecdnlb.com",
+    "meitu.com.c.vedcdnlb.com", "meiyan.com.c.vedcdnlb.com",
+    "suning.com.c.vedcdnlb.com", "music.163.com.c.vedcdnlb.com", "zhangle.com.c.vedcdnlb.com",
+    "huya.com.c.volcfcdndvs.com", "netease.com.c.volcfcdndvs.com",
+)
+VOLCENGINE_DOMESTIC_HOSTS = ("rtc.volcengineapi.com",)
+
+def safe_volcengine_china_rule(k,v):
+    if k in {"host-keyword","host-wildcard"}:
+        # Broad word/pattern matches also include overseas cloud customers.
+        if any(token in v for token in ("volcengine","volcvideo","vegslb","vecdnlb","vedcdnlb","volcfcdndvs","bytelb")) or v=="volc":
+            return False
+    if k in {"host","host-suffix"} and any(suffix(v,root) for root in VOLCENGINE_SHARED_ROOTS):
+        return any(suffix(v,root) for root in VOLCENGINE_DOMESTIC_SUFFIXES) or (k=="host" and v in VOLCENGINE_DOMESTIC_HOSTS)
+    return True
+
 def safe_for_group(group,k,v):
     if group=="Network": return True
     if group in {"Payment","Crypto","AI","GoogleVoice","ResidentialTest"}:
@@ -79,6 +106,7 @@ def safe_for_group(group,k,v):
         # AI/overseas sources must not override the domestic AI category.
         if group=="AI" and any(suffix(v,r) for r in ("qwen.ai","qwen.com","qwenlm.ai","kimi.ai","moonshot.ai","minimax.io","coze.com","doubao.com","deepseek.com","zhipuai.cn","trae.ai")):
             return False
+    if group=="ChinaDirect" and not safe_volcengine_china_rule(k,v): return False
     if group=="ChinaDirect" and (k in {"ip-asn","user-agent"} or v in {"ms","microsoft","windows.net","windows-*.net","cloudflareprod.com","cloudflarestaging.com","cloudflarestoragegw.com"}): return False
     if group=="ConnectivityFix" and (k not in {"host","host-suffix"} or (k=="host-suffix" and v in BROAD)): return False
     return True

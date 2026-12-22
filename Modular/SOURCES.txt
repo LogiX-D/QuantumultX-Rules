@@ -48,3 +48,12 @@ DNS 检测：https://dnscheck.tools/help
 - 参考 Google FCM 网络说明：https://firebase.google.com/docs/cloud-messaging/network-configuration
 - Chrome 更新/下载：https://support.google.com/chrome/a/answer/6334001
 - Quantumult X 官方配置样例（force-policy 优先于文件内策略）：https://github.com/crossutility/Quantumult-X/blob/master/sample.conf
+
+火山引擎国内直连补充（2026-12-23）：
+- vegslb.com（按用户要求使用根域后缀；动态调度域名实际节点不保证全部位于境内）：https://www.netify.ai/resources/domains/vegslb.com
+- volcengine.com 官方品牌备案域：https://docs.volcengine.com/docs/sms-service/important-notice-on-strictly-implementing-the-management-of-sms-traffic
+- 北京、上海、广州 API 地域及双栈入口：https://docs.volcengine.com/docs/as/service-url
+- 国内 RTC 入口（rtc.volcengineapi.com）及海外入口区别：https://docs.volcengine.com/docs/real-time-communication/sign-openapi-requests
+- 国内点播地域：https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide
+- 国内客户 CDN 分支（飞书、今日头条、美图、苏宁、网易云音乐、涨乐、虎牙等）及共享 CDN 海外节点识别参考：https://www.netify.ai/resources/domains/vecdnlb.com 、https://www.netify.ai/resources/domains/vedcdnlb.com 、https://www.netify.ai/resources/domains/volcfcdndvs.com
+- 仅补充已核实的国内地域/国内业务分支，不自动放开共享 API、视频或 CDN 根域；更新器拦截上述共享根域的过宽或未审核规则。已有 volces.com、volcvod.com、bytedns 等上游规则保留，未整体重分类。

@@ -1,7 +1,7 @@
 # Quantumult X | 国内直连
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 3718
+# RULES: 3737
 
 host, blzddist1-a.akamaihd.net, direct
 host, cdn.angruo.com, direct
@@ -14,6 +14,7 @@ host, kc.kexinshe.com, direct
 host, ntservicepack.microsoft.com, direct
 host, origin-a.akamaihd.ne, direct
 host, origin-a.akamaihd.net, direct
+host, rtc.volcengineapi.com, direct
 host, slife.xy-asia.com, direct
 host, sms.imagetasks.com, direct
 host, steamcommunity-a.akamaihd.net, direct
@@ -955,8 +956,12 @@ host-suffix, cmfchina.com, direct
 host-suffix, cmfu.com, direct
 host-suffix, cmpassport.com, direct
 host-suffix, cn, direct
+host-suffix, cn-beijing.volcengine-api.com, direct
+host-suffix, cn-beijing.volcengineapi.com, direct
 host-suffix, cn-east-2.myhuaweicloud.com, direct
 host-suffix, cn-east-3.myhuaweicloud.com, direct
+host-suffix, cn-guangzhou.volcengine-api.com, direct
+host-suffix, cn-guangzhou.volcengineapi.com, direct
 host-suffix, cn-north-1.myhuaweicloud.com, direct
 host-suffix, cn-north-2.myhuaweicloud.com, direct
 host-suffix, cn-north-3.myhuaweicloud.com, direct
@@ -965,6 +970,8 @@ host-suffix, cn-north-5.myhuaweicloud.com, direct
 host-suffix, cn-north-6.myhuaweicloud.com, direct
 host-suffix, cn-north-9.myhuaweicloud.com, direct
 host-suffix, cn-northeast-1.myhuaweicloud.com, direct
+host-suffix, cn-shanghai.volcengine-api.com, direct
+host-suffix, cn-shanghai.volcengineapi.com, direct
 host-suffix, cn-south-1.myhuaweicloud.com, direct
 host-suffix, cn-south-2.myhuaweicloud.com, direct
 host-suffix, cn-south-4.myhuaweicloud.com, direct
@@ -1312,6 +1319,7 @@ host-suffix, feihuo.com, direct
 host-suffix, feiliao.com, direct
 host-suffix, feimaoyun.com, direct
 host-suffix, feiniaomy.com, direct
+host-suffix, feishu.cn.ct.c.vecdnlb.com, direct
 host-suffix, feishu.net, direct
 host-suffix, feishucdn.com, direct
 host-suffix, feishupkg.com, direct
@@ -1646,6 +1654,7 @@ host-suffix, hupucdn.com, direct
 host-suffix, huxiu.com, direct
 host-suffix, huxiucdn.com, direct
 host-suffix, huya.com, direct
+host-suffix, huya.com.c.volcfcdndvs.com, direct
 host-suffix, hwccpc.com, direct
 host-suffix, hwcdnsre.com, direct
 host-suffix, hwclouds-dns.com, direct
@@ -2291,11 +2300,13 @@ host-suffix, meiqia.com, direct
 host-suffix, meishichina.com, direct
 host-suffix, meishij.net, direct
 host-suffix, meitu.com, direct
+host-suffix, meitu.com.c.vedcdnlb.com, direct
 host-suffix, meituan.com, direct
 host-suffix, meituan.net, direct
 host-suffix, meitudata.com, direct
 host-suffix, meitustat.com, direct
 host-suffix, meixincdn.com, direct
+host-suffix, meiyan.com.c.vedcdnlb.com, direct
 host-suffix, meizu.com, direct
 host-suffix, mengtuoshi.wang, direct
 host-suffix, metalrevolution.com, direct
@@ -2383,6 +2394,7 @@ host-suffix, mubu.com, direct
 host-suffix, mukewang.com, direct
 host-suffix, mumayi.com, direct
 host-suffix, muomou.com, direct
+host-suffix, music.163.com.c.vedcdnlb.com, direct
 host-suffix, muwai.com, direct
 host-suffix, muyewx.com, direct
 host-suffix, muzhiwan.com, direct
@@ -2424,6 +2436,7 @@ host-suffix, neohytung.com, direct
 host-suffix, netbian.com, direct
 host-suffix, netease-inc.com, direct
 host-suffix, netease.com, direct
+host-suffix, netease.com.c.volcfcdndvs.com, direct
 host-suffix, netease.im, direct
 host-suffix, newasp.net, direct
 host-suffix, newbandeng.com, direct
@@ -2915,6 +2928,7 @@ host-suffix, sumkoo.com, direct
 host-suffix, sumkoo.net, direct
 host-suffix, sun0769.com, direct
 host-suffix, suning.com, direct
+host-suffix, suning.com.c.vedcdnlb.com, direct
 host-suffix, suningbank.com, direct
 host-suffix, suningcloud.com, direct
 host-suffix, suningestate.com, direct
@@ -3108,6 +3122,7 @@ host-suffix, touqikan.com, direct
 host-suffix, toursbms.com, direct
 host-suffix, toutiao.com, direct
 host-suffix, toutiaoapi.com, direct
+host-suffix, toutiaoapi.com.ct.c.vecdnlb.com, direct
 host-suffix, toutiaocdn.com, direct
 host-suffix, toutiaocloud.com, direct
 host-suffix, toutiaocloud.net, direct
@@ -3244,6 +3259,7 @@ host-suffix, vcloudstc.net, direct
 host-suffix, vcloudvod.com, direct
 host-suffix, vdolady.com, direct
 host-suffix, veeqi.net, direct
+host-suffix, vegslb.com, direct
 host-suffix, veryhuo.com, direct
 host-suffix, veryzhun.com, direct
 host-suffix, vg.com, direct
@@ -3263,8 +3279,10 @@ host-suffix, visualstudio.com, direct
 host-suffix, vmall.com, direct
 host-suffix, vmallres.com, direct
 host-suffix, vobao.com, direct
+host-suffix, vod.cn-north-1.volcvideo.com, direct
 host-suffix, vodtcbk.com, direct
 host-suffix, volceapplog.com, direct
+host-suffix, volcengine.com, direct
 host-suffix, volces.com, direct
 host-suffix, volcvod.com, direct
 host-suffix, vpgame.com, direct
@@ -3641,6 +3659,7 @@ host-suffix, zgslb.net, direct
 host-suffix, zgzcw.com, direct
 host-suffix, zhanbuba.com, direct
 host-suffix, zhangle.com, direct
+host-suffix, zhangle.com.c.vedcdnlb.com, direct
 host-suffix, zhangyoubao.com, direct
 host-suffix, zhangzishi.cc, direct
 host-suffix, zhanqi.tv, direct

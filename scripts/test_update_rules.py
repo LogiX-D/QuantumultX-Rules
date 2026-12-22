@@ -53,6 +53,23 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(groups[("host","notgoogle.com")],"direct")
         self.assertEqual(connectivity_policy("google.cn"),"direct")
         self.assertFalse(safe_for_group("ConnectivityFix","host-suffix","google.com"))
+    def test_volcengine_domestic_scope(self):
+        for value in ("vegslb.com","volcengine.com","cn-beijing.volcengineapi.com",
+                      "cn-shanghai.volcengine-api.com","feishu.cn.ct.c.vecdnlb.com",
+                      "meitu.com.c.vedcdnlb.com","vod.cn-north-1.volcvideo.com"):
+            self.assertTrue(safe_for_group("ChinaDirect","host-suffix",value))
+        self.assertTrue(safe_for_group("ChinaDirect","host","rtc.volcengineapi.com"))
+        for value in ("volcengineapi.com","volcengine-api.com","volcvideo.com","vecdnlb.com",
+                      "vedcdnlb.com","volcfcdndvs.com","bytelb.com",
+                      "ap-southeast-1.volcengineapi.com","cn-hongkong.volcengineapi.com",
+                      "growone.sg.c.vecdnlb.com","bd-l7-online-global-meitu.s.vedcdnlb.com"):
+            self.assertFalse(safe_for_group("ChinaDirect","host-suffix",value))
+        self.assertFalse(safe_for_group("ChinaDirect","host","open-ap-singapore-1.volcengineapi.com"))
+        self.assertFalse(safe_for_group("ChinaDirect","host-keyword","volcengine"))
+        self.assertFalse(safe_for_group("ChinaDirect","host-wildcard","*.vecdnlb.com"))
+        rows=parse("HOST-SUFFIX,vegslb.com,other\nHOST,edge-probe.vegslb.com,other\nHOST-SUFFIX,vecdnlb.com,direct\nHOST-SUFFIX,feishu.cn.ct.c.vecdnlb.com,direct")
+        self.assertEqual(normalize_group("ChinaDirect",rows),{
+            ("host-suffix","vegslb.com"):"direct",("host-suffix","feishu.cn.ct.c.vecdnlb.com"):"direct"})
     def test_manual_network_policy(self):
         rows=parse("host, localhost, direct\nip6-cidr, ::/0, reject")
         self.assertEqual(normalize_group("Network",rows)[("ip6-cidr","::/0")],"reject")
