@@ -12,7 +12,6 @@ host-suffix, oaistatic.com, 美国住宅, via-interface=%TUN%
 host-suffix, oaiusercontent.com, 美国住宅, via-interface=%TUN%
 host-suffix, claude.ai, 美国住宅, via-interface=%TUN%
 host-suffix, anthropic.com, 美国住宅, via-interface=%TUN%
-host, gemini.google.com, 美国住宅, via-interface=%TUN%
 host, aistudio.google.com, 美国住宅, via-interface=%TUN%
 host, browser-intake-datadoghq.com, 美国住宅, via-interface=%TUN%
 host, chat.openai.com.cdn.cloudflare.net, 美国住宅, via-interface=%TUN%
@@ -55,6 +54,24 @@ host-suffix, apis.google.com, 美国住宅, via-interface=%TUN%
 host-keyword, colab, 美国住宅, via-interface=%TUN%
 host-keyword, developerprofiles, 美国住宅, via-interface=%TUN%
 host-keyword, generativelanguage, 美国住宅, via-interface=%TUN%
+
+# Gemini Code Assist / Antigravity / Gemini Enterprise 专用接口
+# 来源：https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini
+# 来源：https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/restrict-account-and-project-access
+# 来源：https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
+host, aicode.googleapis.com, 美国住宅, via-interface=%TUN%
+host, cloudcode-pa.googleapis.com, 美国住宅, via-interface=%TUN%
+host, daily-cloudcode-pa.googleapis.com, 美国住宅, via-interface=%TUN%
+host, cloudaicompanion.googleapis.com, 美国住宅, via-interface=%TUN%
+host, businessaicode.googleapis.com, 美国住宅, via-interface=%TUN%
+host, businessaicode.us.rep.googleapis.com, 美国住宅, via-interface=%TUN%
+host, businessaicode.eu.rep.googleapis.com, 美国住宅, via-interface=%TUN%
+host-suffix, antigravity.google, 美国住宅, via-interface=%TUN%
+host-suffix, antigravity.google.com, 美国住宅, via-interface=%TUN%
+host, antigravity-unleash.goog, 美国住宅, via-interface=%TUN%
+host, antigravity-cli-auto-updater-974169037036.us-central1.run.app, 美国住宅, via-interface=%TUN%
+host, antigravity-hub-auto-updater-974169037036.us-central1.run.app, 美国住宅, via-interface=%TUN%
+
 host-suffix, perplexity.ai, 美国住宅, via-interface=%TUN%
 host-suffix, perplexity.com, 美国住宅, via-interface=%TUN%
 host-suffix, pplx.ai, 美国住宅, via-interface=%TUN%
