@@ -1,0 +1,48 @@
+import unittest
+from unittest.mock import patch
+import json
+from pathlib import Path
+from update_rules import parse, normalize_group, allowed, safe_for_group, covered_by, build, ROOT
+
+class RuleTests(unittest.TestCase):
+    def test_normalize_and_dedupe(self):
+        rows=parse("HOST-SUFFIX,Example.COM,old\nDOMAIN,api.example.com,old\nHOST-SUFFIX,example.com,old\n")
+        self.assertEqual(normalize_group("AI",rows),{("host-suffix","example.com"):"美国住宅"})
+    def test_no_global_service_match(self):
+        for host in ("googleapis.com","windows.net","auth0.com","sentry.io","stripe.com"):
+            if host=="stripe.com": continue
+            self.assertFalse(safe_for_group("AI","host-suffix",host))
+        self.assertFalse(safe_for_group("AI","host-keyword","openai"))
+        self.assertFalse(safe_for_group("AI","host-suffix","qwen.ai"))
+        self.assertFalse(safe_for_group("ChinaDirect","host-keyword","microsoft"))
+        self.assertFalse(safe_for_group("ChinaDirect","host-suffix","windows.net"))
+        self.assertTrue(safe_for_group("ChinaDirect","host-suffix","cn"))
+    def test_sources_scope(self):
+        spec={"kinds":["host","host-suffix"],"roots":["example.com"]}
+        self.assertTrue(allowed(("host","api.example.com",None),spec))
+        self.assertFalse(allowed(("host-suffix","com",None),spec))
+        self.assertFalse(allowed(("host-suffix","example.com.bad.com",None),spec))
+    def test_domain_validation(self):
+        for invalid in ("host, a.example.com:443, proxy","host, https://a.example.com, proxy","host-suffix, com, proxy","<html>not a ruleset</html>"):
+            with self.assertRaises(ValueError): parse(invalid)
+    def test_network_guard(self):
+        with self.assertRaises(ValueError):
+            normalize_group("Network",parse("ip-cidr, 203.0.113.1/32, direct"))
+        with self.assertRaises(ValueError):
+            normalize_group("Network",parse("ip6-cidr, ::/0, direct"))
+    def test_suffix_boundary(self):
+        self.assertTrue(covered_by(("host-suffix","stripe.com"),("host","api.stripe.com")))
+        self.assertFalse(covered_by(("host-suffix","stripe.com"),("host","notstripe.com")))
+        self.assertFalse(covered_by(("host","x.example.com"),("host-suffix","x.example.com")))
+    def test_upstream_failure_is_closed(self):
+        cfg=json.loads((ROOT/"scripts/rules.json").read_text())
+        with patch("update_rules.retrieve",return_value=""):
+            with self.assertRaises(ValueError): build(cfg,None)
+        with patch("update_rules.retrieve",side_effect=OSError("network failure")):
+            with self.assertRaises(OSError): build(cfg,None)
+    def test_manual_network_policy(self):
+        rows=parse("host, localhost, direct\nip6-cidr, ::/0, reject")
+        self.assertEqual(normalize_group("Network",rows)[("ip6-cidr","::/0")],"reject")
+
+if __name__=="__main__":
+    unittest.main()

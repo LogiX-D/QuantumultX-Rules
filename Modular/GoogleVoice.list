@@ -1,7 +1,8 @@
 # Quantumult X | Google Voice
-# GitHub 分类规则快照 2026-12-23
-# 合并原 Google Voice 订阅及本机补充。
-# 源地址： https://raw.githubusercontent.com/ddgksf2013/Filter/master/GoogleVoice.list
+# 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
+# 来源、适用范围与许可：Modular/SOURCES.txt
+# RULES: 3
 
-host, voice.google.com, 美国住宅, via-interface=%TUN%
 host, lens.l.google.com, 美国住宅, via-interface=%TUN%
+host, voice.google.com, 美国住宅, via-interface=%TUN%
+host-suffix, voice.telephony.goog, 美国住宅, via-interface=%TUN%

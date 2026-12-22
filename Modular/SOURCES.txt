@@ -1,22 +1,44 @@
-来源及修改说明（GitHub 分类规则快照 2026-12-23）
+Quantumult X 分类规则来源及更新说明
+2026-12-23 初次全面审计
 
-现有配置来源：上一版分类规则快照。
-合并规则：
-AI.list：OpenAI / Claude / Gemini 的 QuantumultX 规则，并保留原本地 AI 条目及明确 AI 补充域名。
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI/OpenAI.list
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Claude/Claude.list
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list
-- https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list （仅参考选取的服务域名）
-- https://ddgksf2013.top/filter/Ai.yaml （原源未取得）
-Payment.list：原仓库国际支付规则、PayPal 原生规则及原本地补充；排除了原配置识别为国内支付和银行的明确域名。
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/PayPal/PayPal.list
-- https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Payment.list
-ChinaDirect.list：旧本地国内直连规则及 China / WeChat 数据。
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list
-- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list
-ConnectivityFix.list、GoogleVoice.list：保留之前引用的修正和 Google Voice 数据。
-- https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list
-- https://raw.githubusercontent.com/ddgksf2013/Filter/master/GoogleVoice.list
-ResidentialTest.list 和 Network.list 为住宅出口检测与通用基础网络规则；不包含私人网关地址。
-修改：转换至 Quantumult X 原生规则语法，统一策略，合并类别并去重，删除已知跨组冲突；以上规则清单本身是可编辑的文本。
-blackmatrix7/ios_rule_script 的原始资源使用 GPL-2.0，随包附上其许可证文本供参考；保留原作者及源链接。其他来源保留各自上游的权利和声明。各上游权利和声明保留。
+自动更新精确地址、允许范围、解析方式、最小条数及人工补充统一记录：
+../scripts/rules.json
+../scripts/update_rules.py
+
+自动源（13 个）
+blackmatrix7/ios_rule_script（GPL-2.0，附 LICENSE-GPL-2.0.txt）
+https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/QuantumultX
+OpenAI / Claude / Gemini / Copilot / Crypto / Binance / OKX / PayPal / China / WeChat
+MetaCubeX/meta-rules-dat（AI 专用域名筛选；不直接引入全量列表）
+https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/category-ai-!cn.list
+ddgksf2013/Filter（连接修正及 Google Voice）
+https://github.com/ddgksf2013/Filter/blob/master/Unbreak.list
+https://github.com/ddgksf2013/Filter/blob/master/GoogleVoice.list
+保留各上游作者、许可与权利声明。生成文件为规范化的域名匹配数据；不执行上游脚本，不导入其证书、代理节点或不相关的 IP 规则。
+
+人工核对 / 补充依据（非自动抓取源）
+OpenAI 网络建议：https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+Gemini Code Assist：https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini
+Gemini Enterprise/Antigravity：https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/restrict-account-and-project-access
+Antigravity 域名：https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
+GitHub Copilot：https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
+Braintree：https://developer.paypal.com/braintree/docs/reference/general/braintree-ip-addresses
+PayPal / Stripe / Wise 等：根目录 README.md 的官方依据；额外 PayPal 历史品牌变体、疑似拼写/防御性注册域名及宽泛 paypal 关键词不再默认导入。
+Xoom：https://help.xoom.com/s/article/How-can-I-change-my-email-address
+Paddle：https://developer.paddle.com/
+Worldpay：https://www.worldpay.com/
+Western Union：https://www.westernunion.com/
+MoneyGram：https://www.moneygram.com/
+Remitly：https://www.remitly.com/
+LBank：https://www.lbank.com/
+Google Voice：https://support.google.com/voice/answer/9774707
+Google Voice 关联主机参考：https://www.netify.ai/resources/hostnames/voice.telephony.goog
+DNS 检测：https://dnscheck.tools/help
+
+规则生成、审计边界：
+- 自动源域名与人工批准的种子合并。AI、支付、数字资产仅接受允许范围和匹配类型；新品牌根域需人工核对。
+- 公开数据规则并不保证某域名仍归属原服务，也不能替代客户端观察或官方身份验证。任何服务的地区合规与帐号权限均不由分流规则决定。
+- 同组按精确匹配与父后缀覆盖去重，跨组按既有配置的顺序处理完全重复/遮蔽的规则。部分低优先级宽泛规则仍能覆盖高优先级业务的剩余域名；不会删除整类合法流量。
+- 国内直连不引入源 IP/ASN/UA；保留明确国内域名和基础网络规则。海外住宅服务避免宽泛关键词、共享后缀以及境内 AI 域名。
+- 根 Payment.list 和 Modular/Payment.list 同源生成，策略字段不同，兼容旧订阅；不要同时订阅。
+- Network 和 ResidentialTest 使用通用人工审核条目，私人住宅网关、订阅地址、账号、密钥/证书不写入公开规则。

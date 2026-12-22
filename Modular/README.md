@@ -4,14 +4,23 @@
 
 | 文件 | 策略 | 规则数 |
 |---|---|---:|
-| [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 85 |
-| [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3752 |
+| [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 148 |
+| [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3718 |
 | [ConnectivityFix.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list) | direct | 37 |
-| [GoogleVoice.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/GoogleVoice.list) | 美国住宅 | 2 |
-| [Network.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Network.list) | 混合策略（不指定 force-policy） | 10 |
-| [Payment.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Payment.list) | 美国住宅 | 274 |
-| [ResidentialTest.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ResidentialTest.list) | 美国住宅 | 5 |
+| [GoogleVoice.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/GoogleVoice.list) | 美国住宅 | 3 |
+| [Network.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Network.list) | 混合策略（不指定 force-policy） | 13 |
+| [Payment.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Payment.list) | 美国住宅 | 40 |
+| [ResidentialTest.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ResidentialTest.list) | 美国住宅 | 7 |
 
 在 Quantumult X 的远程分流资源中使用 Raw 链接，规则已为原生格式，不需资源解析器。美国住宅策略须在主配置中定义，具体代理链由使用者本人配置。Network.list 含不同策略，不要设置 force-policy。规则应与主配置的既有优先级配套使用。
 
-规则均为整合快照，客户端可定时下载本仓库更新，但不会自动同步上游源。详见 [SOURCES.txt](SOURCES.txt) 和 [GPL-2.0 许可证](LICENSE-GPL-2.0.txt)。
+## 自动更新
+
+每天北京时间 04:17（UTC 20:17）尝试从 13 个公开规则源同步，并支持在 Actions 手动运行 **Update Quantumult X rules**。工作流先校验 Python 规则生成器，再拉取、归一化、按策略优先级去重、检查关键域名的路由、拦截异常增减和私人网络配置，最后仅提交确实变化的规则与本 README。任何来源拉取或验证失败，本轮不发布规则；现有订阅继续使用上一版。
+
+- 人工新增/删除规则请编辑 [scripts/rules.json](../scripts/rules.json) 的 manual 部分；新增源或允许范围需审查 sources 部分，生成的 .list 不应直接修改。
+- 国内域名规则会完整同步经过过滤的 China、WeChat 域名数据；AI、支付、数字资产仅导入经过范围审核的专属域名，新增服务根域须先审核并加入允许范围；不对共享 Google/Azure 等平台整域强制住宅代理。
+- 根目录 Payment.list 为同一支付数据的兼容镜像，旧策略名 Payment 不变。主配置订阅 Modular/Payment.list 即可，不要两份同时订阅。数字资产仍订阅根目录 [Crypto.list](../Crypto.list)，在主配置由 force-policy=台湾节点 覆盖。
+- 国内直连保留 .cn 及国内应用的专属域名，移除过宽的 microsoft、windows.net、.ms 与微信全应用 UA/腾讯云 ASN；避免捕获非国内的 Azure、Copilot 等流量。WeChat 域名规则仍保留。先匹配住宅业务，再匹配国内直连及基础网络，部分宽泛国内规则与精确业务规则的覆盖关系由该优先级解决。
+- 网络及住宅测试为人工维护的分类，自动任务每次重新校验；不会自动生成私人网关或修改客户端配置。测试网站走住宅线路不等于 DNS、IPv6、WebRTC 完全防泄露。
+- 依赖来源和具体策略见 [SOURCES.txt](SOURCES.txt)；[GPL-2.0 许可证](LICENSE-GPL-2.0.txt)。

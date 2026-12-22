@@ -1,0 +1,46 @@
+name: Update Quantumult X rules
+on:
+  schedule:
+    - cron: '17 20 * * *' # 04:17 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_rules.py'
+      - 'scripts/rules.json'
+      - 'scripts/test_update_rules.py'
+      - '.github/workflows/update-rules.yml'
+permissions:
+  contents: write
+concurrency:
+  group: qx-rules-main
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Validate updater
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Fetch, normalize and validate
+        run: python3 scripts/update_rules.py
+      - name: Commit changed rule files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Crypto.list Payment.list Modular/*.list Modular/README.md
+          if git diff --cached --quiet; then
+            echo 'No rule changes.'
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m 'chore: update Quantumult X rule sets'
+          git push origin HEAD:main

@@ -2,6 +2,8 @@
 
 Quantumult X 原生分流规则。
 
+**新版完整配置的分类规则与自动更新说明见 [Modular/README.md](Modular/README.md)。** 根目录 Payment.list 是新版 Modular/Payment.list 的兼容镜像，仅需订阅其中一份；Crypto.list 保留原策略和地址。
+
 | 规则 | 用途 | 默认策略 |
 | --- | --- | --- |
 | [Crypto.list](Crypto.list) | 加密货币交易平台 | `Crypto` |
@@ -11,7 +13,7 @@ Quantumult X 原生分流规则。
 
 直链：<https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Payment.list>
 
-覆盖 PayPal / PayPal.Me、Venmo、Braintree / Fastlane、Stripe、Link、Wise、Revolut、Payoneer、Skrill、Neteller、Airwallex、Adyen、Checkout.com、Klarna、Square、Cash App。这里的 Link 指 **Stripe Link（link.com）**。
+覆盖 PayPal / PayPal.Me、Venmo、Braintree / Fastlane、Stripe、Link、Wise、Revolut、Payoneer、Skrill、Neteller、Airwallex、Adyen、Checkout.com、Klarna、Square、Cash App、Xoom、Paddle、Worldpay、Western Union、MoneyGram、Remitly。这里的 Link 指 **Stripe Link（link.com）**。
 
 将以下条目合并到现有配置的对应区段；已有同名 `Payment` 策略时无需重复创建：
 
@@ -37,7 +39,7 @@ https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Payment.list, t
 
 ## 域名来源
 
-核对日期：2026-10-27。依据官方文档中的服务入口、域名清单和资源地址整理；后缀匹配是本规则集的归并方式，并非服务商提供的 Quantumult X 规则。
+初始官方依据核对日期：2026-10-27；更新审核：2026-12-23。新增来源见 Modular/SOURCES.txt。依据官方文档中的服务入口、域名清单和资源地址整理；后缀匹配是本规则集的归并方式，并非服务商提供的 Quantumult X 规则。
 
 | 服务 | 收录域名 | 官方依据 |
 | --- | --- | --- |
