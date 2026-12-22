@@ -1,0 +1,22 @@
+来源及修改说明（GitHub 分类规则快照 2026-12-23）
+
+现有配置来源：上一版分类规则快照。
+合并规则：
+AI.list：OpenAI / Claude / Gemini 的 QuantumultX 规则，并保留原本地 AI 条目及明确 AI 补充域名。
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI/OpenAI.list
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Claude/Claude.list
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Gemini/Gemini.list
+- https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list （仅参考选取的服务域名）
+- https://ddgksf2013.top/filter/Ai.yaml （原源未取得）
+Payment.list：原仓库国际支付规则、PayPal 原生规则及原本地补充；排除了原配置识别为国内支付和银行的明确域名。
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/PayPal/PayPal.list
+- https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Payment.list
+ChinaDirect.list：旧本地国内直连规则及 China / WeChat 数据。
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list
+- https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list
+ConnectivityFix.list、GoogleVoice.list：保留之前引用的修正和 Google Voice 数据。
+- https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list
+- https://raw.githubusercontent.com/ddgksf2013/Filter/master/GoogleVoice.list
+ResidentialTest.list 和 Network.list 为住宅出口检测与通用基础网络规则；不包含私人网关地址。
+修改：转换至 Quantumult X 原生规则语法，统一策略，合并类别并去重，删除已知跨组冲突；以上规则清单本身是可编辑的文本。
+blackmatrix7/ios_rule_script 的原始资源使用 GPL-2.0，随包附上其许可证文本供参考；保留原作者及源链接。其他来源保留各自上游的权利和声明。各上游权利和声明保留。

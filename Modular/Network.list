@@ -1,0 +1,16 @@
+# Quantumult X | 基础网络规则
+# GitHub 分类规则快照 2026-12-23
+# 局域网、IPv6 拒绝与 GEOIP 中国直连。住宅网关静态规则仅保留在私人配置中。
+# 混合策略文件；不要设置 force-policy。
+# 动态住宅网关仍由主配置的 Sub-Store relay 资源生成。
+
+host-suffix, local, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 169.254.0.0/16, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/4, direct
+ip-cidr, 182.254.116.0/24, direct
+ip6-cidr, ::/0, reject
+geoip, cn, direct

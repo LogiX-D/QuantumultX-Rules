@@ -1,0 +1,9 @@
+# Quantumult X | 住宅出口测试
+# GitHub 分类规则快照 2026-12-23
+# 住宅出口的验证专用资源。测试完毕可在 QX 内关闭本资源。
+
+host, api.ipify.org, 美国住宅, via-interface=%TUN%
+host-suffix, ipleak.net, 美国住宅, via-interface=%TUN%
+host-suffix, dnsleaktest.com, 美国住宅, via-interface=%TUN%
+host-suffix, browserleaks.com, 美国住宅, via-interface=%TUN%
+host-suffix, test-ipv6.com, 美国住宅, via-interface=%TUN%
