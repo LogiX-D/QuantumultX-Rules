@@ -42,3 +42,9 @@ DNS 检测：https://dnscheck.tools/help
 - 国内直连不引入源 IP/ASN/UA；保留明确国内域名和基础网络规则。海外住宅服务避免宽泛关键词、共享后缀以及境内 AI 域名。
 - 根 Payment.list 和 Modular/Payment.list 同源生成，策略字段不同，兼容旧订阅；不要同时订阅。
 - Network 和 ResidentialTest 使用通用人工审核条目，私人住宅网关、订阅地址、账号、密钥/证书不写入公开规则。
+
+连接修正更新（2026-12-23）：
+- 原有 15 个海外 Google 连接修正域名改走全球加速，其他 22 条继续直连；仅使用既有或上游审核范围内的具体域名。自动更新器按 Google 服务后缀分类，不接受上游策略值，也不会把全部 Google 域名并入连接修正。
+- 参考 Google FCM 网络说明：https://firebase.google.com/docs/cloud-messaging/network-configuration
+- Chrome 更新/下载：https://support.google.com/chrome/a/answer/6334001
+- Quantumult X 官方配置样例（force-policy 优先于文件内策略）：https://github.com/crossutility/Quantumult-X/blob/master/sample.conf

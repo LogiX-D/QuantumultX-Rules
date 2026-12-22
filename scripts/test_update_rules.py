@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 import json
 from pathlib import Path
-from update_rules import parse, normalize_group, allowed, safe_for_group, covered_by, build, ROOT
+from update_rules import parse, normalize_group, allowed, safe_for_group, covered_by, build, ROOT, connectivity_policy
 
 class RuleTests(unittest.TestCase):
     def test_normalize_and_dedupe(self):
@@ -40,6 +40,19 @@ class RuleTests(unittest.TestCase):
             with self.assertRaises(ValueError): build(cfg,None)
         with patch("update_rules.retrieve",side_effect=OSError("network failure")):
             with self.assertRaises(OSError): build(cfg,None)
+    def test_connectivity_mixed_policy(self):
+        rows=parse("DOMAIN,mtalk.google.com,direct\nHOST,mtalk.google.com,direct\nHOST,alt8-mtalk.google.com,direct\nHOST-SUFFIX,blog.google,direct\nHOST,news.blog.google,direct\nHOST,update.googleapis.com,direct\nHOST-SUFFIX,bilivideo.com,foreign\nHOST,sub.store,foreign\nHOST,notgoogle.com,direct")
+        groups=normalize_group("ConnectivityFix",rows)
+        self.assertEqual(groups[("host","mtalk.google.com")],"全球加速")
+        self.assertEqual(groups[("host","alt8-mtalk.google.com")],"全球加速")
+        self.assertEqual(groups[("host","update.googleapis.com")],"全球加速")
+        self.assertEqual(groups[("host-suffix","blog.google")],"全球加速")
+        self.assertNotIn(("host","news.blog.google"),groups)
+        self.assertEqual(groups[("host-suffix","bilivideo.com")],"direct")
+        self.assertEqual(groups[("host","sub.store")],"direct")
+        self.assertEqual(groups[("host","notgoogle.com")],"direct")
+        self.assertEqual(connectivity_policy("google.cn"),"direct")
+        self.assertFalse(safe_for_group("ConnectivityFix","host-suffix","google.com"))
     def test_manual_network_policy(self):
         rows=parse("host, localhost, direct\nip6-cidr, ::/0, reject")
         self.assertEqual(normalize_group("Network",rows)[("ip6-cidr","::/0")],"reject")

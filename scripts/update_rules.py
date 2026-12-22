@@ -95,11 +95,20 @@ def retrieve(spec, fixture):
     if len(b)>MAX_BYTES: raise ValueError(f"oversize source {url}")
     return b.decode("utf-8-sig")
 
+# Unbreak exceptions for overseas Google services should bypass ad blocking
+# through the ordinary airport group, not a domestic direct connection or residential exit.
+GOOGLE_CONNECTIVITY_ROOTS = ("google.com", "googleapis.com", "google", "gstatic.com",
+                             "googleusercontent.com", "googlevideo.com",
+                             "googletraveladservices.com", "googleadservices.com")
+
+def connectivity_policy(v):
+    return "全球加速" if any(suffix(v, root) for root in GOOGLE_CONNECTIVITY_ROOTS) else "direct"
+
 def normalize_group(group, rows):
     result={}
     for k,v,p in rows:
         if not safe_for_group(group,k,v): continue
-        policy=p if group=="Network" else POLICY[group]
+        policy=p if group=="Network" else connectivity_policy(v) if group=="ConnectivityFix" else POLICY[group]
         if group=="Network" and policy not in {"direct","reject"}: raise ValueError("unexpected Network policy")
         if group=="Network" and k in {"ip-cidr","ip6-cidr"}:
             # Only manually reviewed generic routes can enter Network; no residential addresses.
@@ -167,6 +176,12 @@ def build(cfg,fixture):
     for domain,wanted in tests.items():
         actual=next((g for g in ORDER if any(covered_by(k,("host",domain)) for k in groups[g])),None)
         if actual!=wanted: raise ValueError(f"route regression {domain}: {actual}, expected {wanted}")
+    # Test the policy as well as the selected group, so a source update cannot
+    # silently switch an overseas connectivity exception back to direct.
+    for domain,wanted in cfg.get("required_policies", {}).items():
+        actual=next((p for g in ORDER for k,p in groups[g].items()
+                     if covered_by(k,("host",domain))),None)
+        if actual!=wanted: raise ValueError(f"policy regression {domain}: {actual}, expected {wanted}")
     for g,minn in cfg["minimum_output"].items():
         if len(groups[g])<minn: raise ValueError(f"output {g} too small: {len(groups[g])}")
     assert sum(map(len,groups.values()))==len(earlier)
@@ -176,6 +191,7 @@ def render(group,rules,alias=False):
     label={"Payment":"国际电子支付","Crypto":"数字资产","GoogleVoice":"Google Voice","AI":"海外 AI","ResidentialTest":"住宅出口测试","ConnectivityFix":"连接修正","ChinaDirect":"国内直连","Network":"基础网络"}[group]
     lines=[f"# Quantumult X | {label}", "# 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。","# 来源、适用范围与许可：Modular/SOURCES.txt",f"# RULES: {len(rules)}"]
     if group=="Network": lines.append("# 混合策略；不要使用 force-policy。仅通用路由，不包含住宅网关。")
+    if group=="ConnectivityFix": lines.append("# 混合策略：海外 Google 接口走全球加速，其余直连。订阅不可设置 force-policy。")
     if alias: lines.append("# 根目录旧订阅兼容镜像：与 Modular/Payment.list 使用同一数据；两者只订阅一个。")
     if group=="ResidentialTest": lines.append("# 仅出口检测用途；不需要时禁用此远程资源。")
     lines.append("")

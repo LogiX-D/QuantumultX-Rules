@@ -302,9 +302,24 @@
     ],
     "ConnectivityFix": [
       "host, ad.12306.cn, direct",
+      "host, alt1-mtalk.google.com, 全球加速",
+      "host, alt2-mtalk.google.com, 全球加速",
+      "host, alt3-mtalk.google.com, 全球加速",
+      "host, alt4-mtalk.google.com, 全球加速",
+      "host, alt5-mtalk.google.com, 全球加速",
+      "host, alt6-mtalk.google.com, 全球加速",
+      "host, alt7-mtalk.google.com, 全球加速",
+      "host, alt8-mtalk.google.com, 全球加速",
       "host, boxjs.com, direct",
+      "host, clientservices.googleapis.com, 全球加速",
+      "host, dl.google.com, 全球加速",
+      "host, dl.l.google.com, 全球加速",
+      "host, mtalk.google.com, 全球加速",
       "host, sdkapp.uve.weibo.com, direct",
-      "host, sub.store, direct"
+      "host, sub.store, direct",
+      "host, update.googleapis.com, 全球加速",
+      "host-suffix, blog.google, 全球加速",
+      "host-suffix, googletraveladservices.com, 全球加速"
     ],
     "ChinaDirect": [
       "host-suffix, deepseek.com, direct",
@@ -1603,7 +1618,22 @@
     "otherapp.sentry.io": null,
     "otherapp.auth0.com": null,
     "otherapp.blob.core.windows.net": null,
-    "otherapp.googleapis.com": null
+    "otherapp.googleapis.com": null,
+    "alt1-mtalk.google.com": "ConnectivityFix",
+    "alt2-mtalk.google.com": "ConnectivityFix",
+    "alt3-mtalk.google.com": "ConnectivityFix",
+    "alt4-mtalk.google.com": "ConnectivityFix",
+    "alt5-mtalk.google.com": "ConnectivityFix",
+    "alt6-mtalk.google.com": "ConnectivityFix",
+    "alt7-mtalk.google.com": "ConnectivityFix",
+    "alt8-mtalk.google.com": "ConnectivityFix",
+    "clientservices.googleapis.com": "ConnectivityFix",
+    "dl.google.com": "ConnectivityFix",
+    "dl.l.google.com": "ConnectivityFix",
+    "mtalk.google.com": "ConnectivityFix",
+    "update.googleapis.com": "ConnectivityFix",
+    "blog.google": "ConnectivityFix",
+    "googletraveladservices.com": "ConnectivityFix"
   },
   "minimum_output": {
     "Payment": 25,
@@ -1614,5 +1644,28 @@
     "ConnectivityFix": 25,
     "ChinaDirect": 2000,
     "Network": 9
+  },
+  "required_policies": {
+    "alt1-mtalk.google.com": "全球加速",
+    "alt2-mtalk.google.com": "全球加速",
+    "alt3-mtalk.google.com": "全球加速",
+    "alt4-mtalk.google.com": "全球加速",
+    "alt5-mtalk.google.com": "全球加速",
+    "alt6-mtalk.google.com": "全球加速",
+    "alt7-mtalk.google.com": "全球加速",
+    "alt8-mtalk.google.com": "全球加速",
+    "clientservices.googleapis.com": "全球加速",
+    "dl.google.com": "全球加速",
+    "dl.l.google.com": "全球加速",
+    "mtalk.google.com": "全球加速",
+    "update.googleapis.com": "全球加速",
+    "blog.google": "全球加速",
+    "googletraveladservices.com": "全球加速",
+    "ad.12306.cn": "direct",
+    "boxjs.com": "direct",
+    "sdkapp.uve.weibo.com": "direct",
+    "sub.store": "direct",
+    "bilivideo.com": "direct",
+    "dns.weixin.qq.com": "direct"
   }
 }

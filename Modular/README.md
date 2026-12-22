@@ -6,13 +6,23 @@
 |---|---|---:|
 | [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 148 |
 | [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3718 |
-| [ConnectivityFix.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list) | direct | 37 |
+| [ConnectivityFix.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list) | 混合策略（direct / 全球加速） | 37 |
 | [GoogleVoice.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/GoogleVoice.list) | 美国住宅 | 3 |
 | [Network.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Network.list) | 混合策略（不指定 force-policy） | 13 |
 | [Payment.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Payment.list) | 美国住宅 | 40 |
 | [ResidentialTest.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ResidentialTest.list) | 美国住宅 | 7 |
 
-在 Quantumult X 的远程分流资源中使用 Raw 链接，规则已为原生格式，不需资源解析器。美国住宅策略须在主配置中定义，具体代理链由使用者本人配置。Network.list 含不同策略，不要设置 force-policy。规则应与主配置的既有优先级配套使用。
+在 Quantumult X 的远程分流资源中使用 Raw 链接，规则已为原生格式，不需资源解析器。美国住宅策略须在主配置中定义，具体代理链由使用者本人配置。Network.list 和 ConnectivityFix.list 含不同策略，不要设置 force-policy。规则应与主配置的既有优先级配套使用。
+
+## 连接修正订阅（重要）
+
+ConnectivityFix.list 保留原有连接修正例外和优先级，但不再统一直连。Google 消息推送、更新/下载接口及其他原有 Google 修正域名使用全球加速；国内域名、Sub-Store、BoxJS 等仍使用 direct。不要把整个 Google 域名树导入此文件，也不影响独立的 AI / Google Voice 住宅策略。
+
+已有主配置需要将 ConnectivityFix.list 的订阅条目中的 `force-policy=direct` 删除（在客户端使用规则内策略）。否则客户端会覆盖文件中的全球加速策略。保留 `inserted-resource=true`，并将本资源置于广告文件之前。
+
+```ini
+https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list, tag=连接修正, update-interval=86400, opt-parser=false, inserted-resource=true, enabled=true
+```
 
 ## 自动更新
 
