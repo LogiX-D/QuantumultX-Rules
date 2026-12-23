@@ -5,7 +5,7 @@
 | 文件 | 策略 | 规则数 |
 |---|---|---:|
 | [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 148 |
-| [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3738 |
+| [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3739 |
 | [ConnectivityFix.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list) | 混合策略（direct / 全球加速） | 37 |
 | [GoogleVoice.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/GoogleVoice.list) | 美国住宅 | 3 |
 | [Network.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Network.list) | 混合策略（不指定 force-policy） | 13 |

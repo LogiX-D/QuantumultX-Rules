@@ -1,7 +1,7 @@
 # Quantumult X | 国内直连
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 3738
+# RULES: 3739
 
 host, blzddist1-a.akamaihd.net, direct
 host, cdn.angruo.com, direct
@@ -1411,6 +1411,7 @@ host-suffix, gaapqcloud.com, direct
 host-suffix, galaxyasset.com, direct
 host-suffix, game234.com, direct
 host-suffix, gameabc.com, direct
+host-suffix, gameabc2.com, direct
 host-suffix, gamebonfire.com, direct
 host-suffix, gameitop.com, direct
 host-suffix, gameloop.com, direct
