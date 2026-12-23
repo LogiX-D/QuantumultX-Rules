@@ -48,7 +48,7 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(groups[("host","update.googleapis.com")],"全球加速")
         self.assertEqual(groups[("host-suffix","blog.google")],"全球加速")
         self.assertNotIn(("host","news.blog.google"),groups)
-        self.assertEqual(groups[("host-suffix","bilivideo.com")],"direct")
+        self.assertEqual(groups[("host-suffix","bilivideo.com")],"哔哩哔哩")
         self.assertEqual(groups[("host","sub.store")],"direct")
         self.assertEqual(groups[("host","notgoogle.com")],"direct")
         self.assertEqual(connectivity_policy("google.cn"),"direct")
@@ -70,6 +70,22 @@ class RuleTests(unittest.TestCase):
         rows=parse("HOST-SUFFIX,vegslb.com,other\nHOST,edge-probe.vegslb.com,other\nHOST-SUFFIX,vecdnlb.com,direct\nHOST-SUFFIX,feishu.cn.ct.c.vecdnlb.com,direct")
         self.assertEqual(normalize_group("ChinaDirect",rows),{
             ("host-suffix","vegslb.com"):"direct",("host-suffix","feishu.cn.ct.c.vecdnlb.com"):"direct"})
+    def test_china_keywords_never_reintroduced(self):
+        for match in (".tmall.com","alicdn","alipay","aliyun","baidu","beplay","officecdn","taobao"):
+            self.assertFalse(safe_for_group("ChinaDirect","host-keyword",match))
+        self.assertFalse(safe_for_group("ChinaDirect","host-wildcard","*alipay*"))
+        self.assertTrue(safe_for_group("ChinaDirect","host-suffix","alipay.com"))
+    def test_tracker_exceptions_and_video_policy(self):
+        for d in ("analytics.strava.com","app.adjust.com","app.appsflyer.com"):
+            self.assertFalse(safe_for_group("ConnectivityFix","host",d))
+            self.assertFalse(safe_for_group("ChinaDirect","host",d))
+        for root in ("bilivideo.cn","bilivideo.com","bilivideo.net"):
+            self.assertEqual(connectivity_policy(root),"哔哩哔哩")
+            self.assertEqual(connectivity_policy("edge."+root),"哔哩哔哩")
+        self.assertEqual(connectivity_policy("notbilivideo.com"),"direct")
+    def test_dedicated_business_suffixes_not_in_china(self):
+        for root in ("aaplimg.com","akadns.net","beatsbydre.com","me.com","mzstatic.com","biliintl.com"):
+            self.assertFalse(safe_for_group("ChinaDirect","host-suffix",root))
     def test_manual_network_policy(self):
         rows=parse("host, localhost, direct\nip6-cidr, ::/0, reject")
         self.assertEqual(normalize_group("Network",rows)[("ip6-cidr","::/0")],"reject")

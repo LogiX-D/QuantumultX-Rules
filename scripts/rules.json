@@ -298,7 +298,8 @@
       "host-suffix, ipify.org, 美国住宅",
       "host-suffix, ipleak.net, 美国住宅",
       "host-suffix, ipv6-test.com, 美国住宅",
-      "host-suffix, test-ipv6.com, 美国住宅"
+      "host-suffix, test-ipv6.com, 美国住宅",
+      "host-suffix, ipinfo.io, 美国住宅"
     ],
     "ConnectivityFix": [
       "host, ad.12306.cn, direct",
@@ -310,7 +311,6 @@
       "host, alt6-mtalk.google.com, 全球加速",
       "host, alt7-mtalk.google.com, 全球加速",
       "host, alt8-mtalk.google.com, 全球加速",
-      "host, boxjs.com, direct",
       "host, clientservices.googleapis.com, 全球加速",
       "host, dl.google.com, 全球加速",
       "host, dl.l.google.com, 全球加速",
@@ -319,7 +319,12 @@
       "host, sub.store, direct",
       "host, update.googleapis.com, 全球加速",
       "host-suffix, blog.google, 全球加速",
-      "host-suffix, googletraveladservices.com, 全球加速"
+      "host-suffix, googletraveladservices.com, 全球加速",
+      "host-suffix, bilivideo.cn, 哔哩哔哩",
+      "host-suffix, bilivideo.com, 哔哩哔哩",
+      "host-suffix, bilivideo.net, 哔哩哔哩",
+      "host-suffix, boxjs.com, direct",
+      "host-suffix, boxjs.net, direct"
     ],
     "ChinaDirect": [
       "host, rtc.volcengineapi.com, direct",
@@ -1559,9 +1564,7 @@
       "minimum": 2900,
       "kinds": [
         "host",
-        "host-suffix",
-        "host-keyword",
-        "host-wildcard"
+        "host-suffix"
       ],
       "minimum_accepted": 2700
     },
@@ -1682,7 +1685,30 @@
     "bd-l7-online-oversea-jpgw-v4.vecdnlb.com": null,
     "bd-l7-online-global-meitu.s.vedcdnlb.com": null,
     "bgp.frontier-i18n-v3.useast2a.bytelb.com": null,
-    "edge-probe.vod.ap-southeast-1.volcvideo.com": null
+    "edge-probe.vod.ap-southeast-1.volcvideo.com": null,
+    "bilivideo.cn": "ConnectivityFix",
+    "edge-probe.bilivideo.cn": "ConnectivityFix",
+    "bilivideo.com": "ConnectivityFix",
+    "edge-probe.bilivideo.com": "ConnectivityFix",
+    "bilivideo.net": "ConnectivityFix",
+    "edge-probe.bilivideo.net": "ConnectivityFix",
+    "ipinfo.io": "ResidentialTest",
+    "api.ipinfo.io": "ResidentialTest",
+    "dnsleaktest.com": "ResidentialTest",
+    "browserleaks.com": "ResidentialTest",
+    "gateway.bfxiuxianqipai.com": "ChinaDirect",
+    "guandansrs2.gameabc2.com": "ChinaDirect",
+    "1ebbadc3949ba59aboftjplawmxhaaxtuyqcmj4aw7m.vegslb.com": "ChinaDirect",
+    "analytics.strava.com": null,
+    "app.adjust.com": null,
+    "app.appsflyer.com": null,
+    "foreign-officecdn.example": null,
+    "foreign-alipay.example": null,
+    "foreign-baidu.example": null,
+    "boxjs.com": "ConnectivityFix",
+    "boxjs.net": "ConnectivityFix",
+    "test.boxjs.com": "ConnectivityFix",
+    "test.boxjs.net": "ConnectivityFix"
   },
   "minimum_output": {
     "Payment": 25,
@@ -1714,7 +1740,7 @@
     "boxjs.com": "direct",
     "sdkapp.uve.weibo.com": "direct",
     "sub.store": "direct",
-    "bilivideo.com": "direct",
+    "bilivideo.com": "哔哩哔哩",
     "dns.weixin.qq.com": "direct",
     "edge-probe.vegslb.com": "direct",
     "edge-probe.volcengine.com": "direct",
@@ -1734,6 +1760,33 @@
     "edge-probe.zhangle.com.c.vedcdnlb.com": "direct",
     "edge-probe.huya.com.c.volcfcdndvs.com": "direct",
     "edge-probe.netease.com.c.volcfcdndvs.com": "direct",
-    "rtc.volcengineapi.com": "direct"
+    "rtc.volcengineapi.com": "direct",
+    "bilivideo.cn": "哔哩哔哩",
+    "edge-probe.bilivideo.cn": "哔哩哔哩",
+    "edge-probe.bilivideo.com": "哔哩哔哩",
+    "bilivideo.net": "哔哩哔哩",
+    "edge-probe.bilivideo.net": "哔哩哔哩",
+    "ipinfo.io": "美国住宅",
+    "api.ipinfo.io": "美国住宅",
+    "api.ipify.org": "美国住宅",
+    "ipleak.net": "美国住宅",
+    "dnsleaktest.com": "美国住宅",
+    "browserleaks.com": "美国住宅",
+    "gateway.bfxiuxianqipai.com": "direct",
+    "guandansrs2.gameabc2.com": "direct",
+    "v95-zjjx2tc-reading-video-a.qznovelvod.com": "direct",
+    "v95-ynkmtc-reading-video-a.qznovelvod.com": "direct",
+    "1ebbadc3949ba59aboftjplawmxhaaxtuyqcmj4aw7m.vegslb.com": "direct",
+    "aicode.googleapis.com": "美国住宅",
+    "api.openai.com": "美国住宅",
+    "chatgpt.com": "美国住宅",
+    "api.githubcopilot.com": "美国住宅",
+    "gemini.google.com": "美国住宅",
+    "api.stripe.com": "美国住宅",
+    "www.paypal.com": "美国住宅",
+    "voice.google.com": "美国住宅",
+    "boxjs.net": "direct",
+    "test.boxjs.com": "direct",
+    "test.boxjs.net": "direct"
   }
 }

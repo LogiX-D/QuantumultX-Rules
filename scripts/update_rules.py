@@ -106,9 +106,9 @@ def safe_for_group(group,k,v):
         # AI/overseas sources must not override the domestic AI category.
         if group=="AI" and any(suffix(v,r) for r in ("qwen.ai","qwen.com","qwenlm.ai","kimi.ai","moonshot.ai","minimax.io","coze.com","doubao.com","deepseek.com","zhipuai.cn","trae.ai")):
             return False
-    if group=="ChinaDirect" and not safe_volcengine_china_rule(k,v): return False
+    if group=="ChinaDirect" and (k not in {"host","host-suffix"} or not safe_volcengine_china_rule(k,v) or any(suffix(v, root) for root in CONNECTIVITY_EXCLUDED) or (k=="host-suffix" and v in CHINA_EXTERNAL_SUFFIXES)): return False
     if group=="ChinaDirect" and (k in {"ip-asn","user-agent"} or v in {"ms","microsoft","windows.net","windows-*.net","cloudflareprod.com","cloudflarestaging.com","cloudflarestoragegw.com"}): return False
-    if group=="ConnectivityFix" and (k not in {"host","host-suffix"} or (k=="host-suffix" and v in BROAD)): return False
+    if group=="ConnectivityFix" and (k not in {"host","host-suffix"} or (k=="host-suffix" and v in BROAD) or any(suffix(v, root) for root in CONNECTIVITY_EXCLUDED)): return False
     return True
 
 def retrieve(spec, fixture):
@@ -125,11 +125,19 @@ def retrieve(spec, fixture):
 
 # Unbreak exceptions for overseas Google services should bypass ad blocking
 # through the ordinary airport group, not a domestic direct connection or residential exit.
+# Analytics/attribution are not blanket connectivity exceptions. Let the normal
+# ad-blocking and routing resources decide; never re-introduce them from Unbreak.
+CONNECTIVITY_EXCLUDED = ("analytics.strava.com", "app.adjust.com", "app.appsflyer.com")
+# These exact suffixes already have a dedicated, earlier remote business group
+# in the recommended configuration. Do not duplicate them in ChinaDirect.
+CHINA_EXTERNAL_SUFFIXES = {"aaplimg.com", "akadns.net", "beatsbydre.com", "me.com", "mzstatic.com", "biliintl.com"}
+BILI_VIDEO_ROOTS = ("bilivideo.cn", "bilivideo.com", "bilivideo.net")
 GOOGLE_CONNECTIVITY_ROOTS = ("google.com", "googleapis.com", "google", "gstatic.com",
                              "googleusercontent.com", "googlevideo.com",
                              "googletraveladservices.com", "googleadservices.com")
 
 def connectivity_policy(v):
+    if any(suffix(v, root) for root in BILI_VIDEO_ROOTS): return "哔哩哔哩"
     return "全球加速" if any(suffix(v, root) for root in GOOGLE_CONNECTIVITY_ROOTS) else "direct"
 
 def normalize_group(group, rows):
@@ -219,7 +227,7 @@ def render(group,rules,alias=False):
     label={"Payment":"国际电子支付","Crypto":"数字资产","GoogleVoice":"Google Voice","AI":"海外 AI","ResidentialTest":"住宅出口测试","ConnectivityFix":"连接修正","ChinaDirect":"国内直连","Network":"基础网络"}[group]
     lines=[f"# Quantumult X | {label}", "# 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。","# 来源、适用范围与许可：Modular/SOURCES.txt",f"# RULES: {len(rules)}"]
     if group=="Network": lines.append("# 混合策略；不要使用 force-policy。仅通用路由，不包含住宅网关。")
-    if group=="ConnectivityFix": lines.append("# 混合策略：海外 Google 接口走全球加速，其余直连。订阅不可设置 force-policy。")
+    if group=="ConnectivityFix": lines.append("# 混合策略：Google 接口走全球加速，B站视频走哔哩哔哩，其余按已审核例外直连。禁止 force-policy。")
     if alias: lines.append("# 根目录旧订阅兼容镜像：与 Modular/Payment.list 使用同一数据；两者只订阅一个。")
     if group=="ResidentialTest": lines.append("# 仅出口检测用途；不需要时禁用此远程资源。")
     lines.append("")

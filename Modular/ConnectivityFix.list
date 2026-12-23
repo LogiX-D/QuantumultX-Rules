@@ -1,8 +1,8 @@
 # Quantumult X | 连接修正
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 37
-# 混合策略：海外 Google 接口走全球加速，其余直连。订阅不可设置 force-policy。
+# RULES: 36
+# 混合策略：Google 接口走全球加速，B站视频走哔哩哔哩，其余按已审核例外直连。禁止 force-policy。
 
 host, ad.12306.cn, direct
 host, alt1-mtalk.google.com, 全球加速
@@ -13,11 +13,7 @@ host, alt5-mtalk.google.com, 全球加速
 host, alt6-mtalk.google.com, 全球加速
 host, alt7-mtalk.google.com, 全球加速
 host, alt8-mtalk.google.com, 全球加速
-host, analytics.strava.com, direct
-host, app.adjust.com, direct
-host, app.appsflyer.com, direct
 host, bdtj.tagtic.cn, direct
-host, boxjs.com, direct
 host, clientservices.googleapis.com, 全球加速
 host, dl.google.com, 全球加速
 host, dl.l.google.com, 全球加速
@@ -33,9 +29,12 @@ host, sycm.mmstat.com, direct
 host, update.googleapis.com, 全球加速
 host, vd.l.qq.com, direct
 host, vi.l.qq.com, direct
-host-suffix, bilivideo.cn, direct
-host-suffix, bilivideo.com, direct
+host-suffix, bilivideo.cn, 哔哩哔哩
+host-suffix, bilivideo.com, 哔哩哔哩
+host-suffix, bilivideo.net, 哔哩哔哩
 host-suffix, blog.google, 全球加速
+host-suffix, boxjs.com, direct
+host-suffix, boxjs.net, direct
 host-suffix, dns.weixin.qq.com, direct
 host-suffix, dns.weixin.qq.com.cn, direct
 host-suffix, googletraveladservices.com, 全球加速

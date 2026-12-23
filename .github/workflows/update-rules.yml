@@ -9,6 +9,8 @@ on:
       - 'scripts/update_rules.py'
       - 'scripts/rules.json'
       - 'scripts/test_update_rules.py'
+      - 'scripts/audit_external.py'
+      - 'scripts/test_audit_external.py'
       - '.github/workflows/update-rules.yml'
 permissions:
   contents: write
@@ -30,6 +32,11 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Fetch, normalize and validate
         run: python3 scripts/update_rules.py
+      - name: Audit external domain-rule overlaps and route regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/audit_external.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit changed rule files only
         shell: bash
         run: |

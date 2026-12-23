@@ -1,13 +1,14 @@
 # Quantumult X | 住宅出口测试
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 7
+# RULES: 8
 # 仅出口检测用途；不需要时禁用此远程资源。
 
 host-suffix, browserleaks.com, 美国住宅, via-interface=%TUN%
 host-suffix, dnscheck.tools, 美国住宅, via-interface=%TUN%
 host-suffix, dnsleaktest.com, 美国住宅, via-interface=%TUN%
 host-suffix, ipify.org, 美国住宅, via-interface=%TUN%
+host-suffix, ipinfo.io, 美国住宅, via-interface=%TUN%
 host-suffix, ipleak.net, 美国住宅, via-interface=%TUN%
 host-suffix, ipv6-test.com, 美国住宅, via-interface=%TUN%
 host-suffix, test-ipv6.com, 美国住宅, via-interface=%TUN%

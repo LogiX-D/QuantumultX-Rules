@@ -57,3 +57,11 @@ DNS 检测：https://dnscheck.tools/help
 - 国内点播地域：https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide
 - 国内客户 CDN 分支（飞书、今日头条、美图、苏宁、网易云音乐、涨乐、虎牙等）及共享 CDN 海外节点识别参考：https://www.netify.ai/resources/domains/vecdnlb.com 、https://www.netify.ai/resources/domains/vedcdnlb.com 、https://www.netify.ai/resources/domains/volcfcdndvs.com
 - 仅补充已核实的国内地域/国内业务分支，不自动放开共享 API、视频或 CDN 根域；更新器拦截上述共享根域的过宽或未审核规则。已有 volces.com、volcvod.com、bytedns 等上游规则保留，未整体重分类。
+
+2026-12-24 稳定性优化：
+- 连接修正保留原 Google 与国内必需例外；bilivideo.cn/com/net 归入哔哩哔哩策略；移除 app.adjust.com、app.appsflyer.com、analytics.strava.com 的直连例外。
+- 国内直连只保留精确域名和域名后缀，舍弃易误匹配的宽泛关键词。
+- 新增 ipinfo.io 住宅出口测试：https://ipinfo.io/developers
+- scripts/audit_external.py 只读取现有主配置的第三方分类源并检查覆盖、样例路由；不复制或改写第三方规则。
+- BoxJS 本地虚拟域名使用上游重写声明的 boxjs.com / boxjs.net 与子域：https://github.com/chavyleung/scripts/blob/master/box/rewrite/boxjs.rewrite.quanx.conf
+- 已有 Apple 分类和国际媒体分类的 6 个同后缀重复条目从 ChinaDirect 移除；保留业务分组和正常优先级。

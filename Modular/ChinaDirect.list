@@ -1,7 +1,7 @@
 # Quantumult X | 国内直连
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 3739
+# RULES: 3724
 
 host, blzddist1-a.akamaihd.net, direct
 host, cdn.angruo.com, direct
@@ -297,7 +297,6 @@ host-suffix, 9ht.com, direct
 host-suffix, 9xgame.com, direct
 host-suffix, 9xu.com, direct
 host-suffix, a9vg.com, direct
-host-suffix, aaplimg.com, direct
 host-suffix, aardio.com, direct
 host-suffix, abc-ca.com, direct
 host-suffix, abchina.com, direct
@@ -352,7 +351,6 @@ host-suffix, aixifan.com, direct
 host-suffix, aiyunxiao.com, direct
 host-suffix, aizhan.com, direct
 host-suffix, ajzq.com, direct
-host-suffix, akadns.net, direct
 host-suffix, aldwx.com, direct
 host-suffix, ali213.net, direct
 host-suffix, aliapp.org, direct
@@ -531,7 +529,6 @@ host-suffix, bdxiguastatic.com, direct
 host-suffix, bdydns.com, direct
 host-suffix, bdydns.net, direct
 host-suffix, bearychat.com, direct
-host-suffix, beatsbydre.com, direct
 host-suffix, beihaidc.com, direct
 host-suffix, beijing-lipin.com, direct
 host-suffix, beitaichufang.com, direct
@@ -569,8 +566,6 @@ host-suffix, biligame.co, direct
 host-suffix, biligame.com, direct
 host-suffix, biligame.net, direct
 host-suffix, biligo.com, direct
-host-suffix, biliintl.com, direct
-host-suffix, bilivideo.net, direct
 host-suffix, bio-equip.com, direct
 host-suffix, bio360.net, direct
 host-suffix, bio4p.com, direct
@@ -2285,7 +2280,6 @@ host-suffix, mcbang.com, direct
 host-suffix, mcbbs.net, direct
 host-suffix, mdeer.com, direct
 host-suffix, mdpda.com, direct
-host-suffix, me.com, direct
 host-suffix, me1.ltd, direct
 host-suffix, me4399.com, direct
 host-suffix, mechina.org, direct
@@ -2425,7 +2419,6 @@ host-suffix, myypark.com, direct
 host-suffix, myyx618.com, direct
 host-suffix, myzaker.com, direct
 host-suffix, mzres.com, direct
-host-suffix, mzstatic.com, direct
 host-suffix, na-mexico-1.myhuaweicloud.com, direct
 host-suffix, nagcloudcs.com, direct
 host-suffix, naixuecha.com, direct
@@ -3734,11 +3727,3 @@ host-suffix, zuoyebang.com, direct
 host-suffix, zybang.com, direct
 host-suffix, zyh365.com, direct
 host-suffix, zzdtec.com, direct
-host-keyword, .tmall.com, direct
-host-keyword, alicdn, direct
-host-keyword, alipay, direct
-host-keyword, aliyun, direct
-host-keyword, baidu, direct
-host-keyword, beplay, direct
-host-keyword, officecdn, direct
-host-keyword, taobao, direct
