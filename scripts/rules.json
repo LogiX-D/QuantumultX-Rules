@@ -368,7 +368,8 @@
       "host-suffix, weixin.com, direct",
       "host-suffix, xhslink.com, direct",
       "host-suffix, zhangle.com.c.vedcdnlb.com, direct",
-      "host-suffix, zto.com, direct"
+      "host-suffix, zto.com, direct",
+      "host-suffix, bfxiuxianqipai.com, direct"
     ],
     "Network": [
       "geoip, cn, direct",
