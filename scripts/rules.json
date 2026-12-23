@@ -369,7 +369,8 @@
       "host-suffix, xhslink.com, direct",
       "host-suffix, zhangle.com.c.vedcdnlb.com, direct",
       "host-suffix, zto.com, direct",
-      "host-suffix, bfxiuxianqipai.com, direct"
+      "host-suffix, bfxiuxianqipai.com, direct",
+      "host-suffix, gameabc2.com, direct"
     ],
     "Network": [
       "geoip, cn, direct",
