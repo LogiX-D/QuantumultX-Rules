@@ -1,7 +1,7 @@
 # Quantumult X | 海外 AI
 # 由 scripts/update_rules.py 生成；人工维护请编辑 scripts/rules.json，勿直接修改生成文件。
 # 来源、适用范围与许可：Modular/SOURCES.txt
-# RULES: 148
+# RULES: 156
 
 host, ai.google.dev, 美国住宅, via-interface=%TUN%
 host, aicode.clients.google.com, 美国住宅, via-interface=%TUN%
@@ -63,9 +63,11 @@ host, webchannel-alkalimakersuite-pa.clients.google.com, 美国住宅, via-inter
 host, webchannel-alkalimakersuite-pa.clients6.google.com, 美国住宅, via-interface=%TUN%
 host, workos.imgix.net, 美国住宅, via-interface=%TUN%
 host-suffix, ai.com, 美国住宅, via-interface=%TUN%
+host-suffix, ai.meta.com, 美国住宅, via-interface=%TUN%
 host-suffix, ai.studio, 美国住宅, via-interface=%TUN%
 host-suffix, aicode.googleapis.com, 美国住宅, via-interface=%TUN%
 host-suffix, aida.googleapis.com, 美国住宅, via-interface=%TUN%
+host-suffix, aidemos.meta.com, 美国住宅, via-interface=%TUN%
 host-suffix, aistudio.google.com, 美国住宅, via-interface=%TUN%
 host-suffix, anthropic.com, 美国住宅, via-interface=%TUN%
 host-suffix, antigravity-unleash.goog, 美国住宅, via-interface=%TUN%
@@ -117,14 +119,19 @@ host-suffix, host.livekit.cloud, 美国住宅, via-interface=%TUN%
 host-suffix, huggingface.co, 美国住宅, via-interface=%TUN%
 host-suffix, kiro.dev, 美国住宅, via-interface=%TUN%
 host-suffix, labstailwind.pa.googleapis.com, 美国住宅, via-interface=%TUN%
+host-suffix, llama.com, 美国住宅, via-interface=%TUN%
 host-suffix, lmstudio.ai, 美国住宅, via-interface=%TUN%
 host-suffix, lovable.app, 美国住宅, via-interface=%TUN%
 host-suffix, lovable.dev, 美国住宅, via-interface=%TUN%
 host-suffix, makersuite.google.com, 美国住宅, via-interface=%TUN%
 host-suffix, manus.im, 美国住宅, via-interface=%TUN%
 host-suffix, manuscdn.com, 美国住宅, via-interface=%TUN%
+host-suffix, meta.ai, 美国住宅, via-interface=%TUN%
+host-suffix, metaaiusercontent.com, 美国住宅, via-interface=%TUN%
+host-suffix, metaaivm.com, 美国住宅, via-interface=%TUN%
 host-suffix, midjourney.com, 美国住宅, via-interface=%TUN%
 host-suffix, mistral.ai, 美国住宅, via-interface=%TUN%
+host-suffix, muse.ai, 美国住宅, via-interface=%TUN%
 host-suffix, notebooklm.google, 美国住宅, via-interface=%TUN%
 host-suffix, notebooklm.google.com, 美国住宅, via-interface=%TUN%
 host-suffix, oaistatic.com, 美国住宅, via-interface=%TUN%
@@ -148,6 +155,7 @@ host-suffix, suno.com, 美国住宅, via-interface=%TUN%
 host-suffix, turn.livekit.cloud, 美国住宅, via-interface=%TUN%
 host-suffix, v0.app, 美国住宅, via-interface=%TUN%
 host-suffix, v0.dev, 美国住宅, via-interface=%TUN%
+host-suffix, vibes.ai, 美国住宅, via-interface=%TUN%
 host-suffix, windsurf.build, 美国住宅, via-interface=%TUN%
 host-suffix, windsurf.com, 美国住宅, via-interface=%TUN%
 host-suffix, x.ai, 美国住宅, via-interface=%TUN%

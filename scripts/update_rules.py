@@ -103,6 +103,9 @@ def safe_for_group(group,k,v):
         if k not in {"host","host-suffix"}: return False
         if k=="host-suffix" and v in BROAD: return False
         if group=="AI" and v in {"static.cloudflareinsights.com","cdn.usefathom.com","browser-intake-datadoghq.com"}: return False
+        # Meta AI receives scoped service roots, never the parent social-network
+        # roots that would redirect unrelated Meta products to residential.
+        if group=="AI" and v in {"meta.com","facebook.com","facebook.net","fb.com","fbcdn.net","instagram.com","cdninstagram.com","messenger.com","whatsapp.com","whatsapp.net","threads.net","threads.com"}: return False
         # AI/overseas sources must not override the domestic AI category.
         if group=="AI" and any(suffix(v,r) for r in ("qwen.ai","qwen.com","qwenlm.ai","kimi.ai","moonshot.ai","minimax.io","coze.com","doubao.com","deepseek.com","zhipuai.cn","trae.ai")):
             return False

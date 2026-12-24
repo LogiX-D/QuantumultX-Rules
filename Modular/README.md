@@ -4,7 +4,7 @@
 
 | 文件 | 策略 | 规则数 |
 |---|---|---:|
-| [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 148 |
+| [AI.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/AI.list) | 美国住宅 | 156 |
 | [ChinaDirect.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ChinaDirect.list) | direct | 3724 |
 | [ConnectivityFix.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/ConnectivityFix.list) | 混合策略（direct / 全球加速 / 哔哩哔哩） | 36 |
 | [GoogleVoice.list](https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/GoogleVoice.list) | 美国住宅 | 3 |
@@ -40,3 +40,7 @@ https://raw.githubusercontent.com/LogiX-D/QuantumultX-Rules/main/Modular/Connect
 ### 冲突审计边界
 
 国内直连去掉已由 Apple/国际媒体分类覆盖的 6 个同后缀重复项。自动更新日志会报告本仓库与外部规则的重复域名键及关键域名路由回归。某些交叠（如 Copilot 优先于 GitHub、媒体优先于国内域名）是刻意的业务优先级，并不应删除父后缀。审计模拟域名规则的从上到下匹配，不模拟 iOS、DNS、IP/UA 及客户端匹配优化开关；最终以 Quantumult X 网络活动实际命中为准。
+
+### Meta AI 补充（2026-12-24）
+
+Meta AI / Muse 专用 8 个域名后缀合并到 AI.list，包含 metaaivm.com（覆盖 hatch.metaaivm.com）。生成器保留人工种子及 Meta-AI 来源范围，测试根域和子域的美国住宅策略；不把整棵 meta.com、Facebook、Instagram、WhatsApp 等共享业务域名纳入 AI 住宅分流。若第三方全球代理规则含 meta.ai，以配套配置的 AI 优先顺序处理。

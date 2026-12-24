@@ -65,3 +65,8 @@ DNS 检测：https://dnscheck.tools/help
 - scripts/audit_external.py 只读取现有主配置的第三方分类源并检查覆盖、样例路由；不复制或改写第三方规则。
 - BoxJS 本地虚拟域名使用上游重写声明的 boxjs.com / boxjs.net 与子域：https://github.com/chavyleung/scripts/blob/master/box/rewrite/boxjs.rewrite.quanx.conf
 - 已有 Apple 分类和国际媒体分类的 6 个同后缀重复条目从 ChinaDirect 移除；保留业务分组和正常优先级。
+
+2026-12-24 Meta AI / Muse 专项补充：
+- Meta 官方 Muse SDK 对 hatch.metaaivm.com 的使用说明：https://github.com/meta/muse-gadget-sdk/blob/main/linux/AGENTS.md
+- MetaCubeX 专用分类核对：https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/meta-ai.list
+- ai.meta.com、aidemos.meta.com、llama.com、meta.ai、metaaiusercontent.com、metaaivm.com、muse.ai、vibes.ai 作为人工种子及现有 Meta-AI 上游允许根；不增加广泛的 meta.com / facebook.com 等共享业务后缀。

@@ -86,6 +86,28 @@ class RuleTests(unittest.TestCase):
     def test_dedicated_business_suffixes_not_in_china(self):
         for root in ("aaplimg.com","akadns.net","beatsbydre.com","me.com","mzstatic.com","biliintl.com"):
             self.assertFalse(safe_for_group("ChinaDirect","host-suffix",root))
+    def test_meta_ai_allowlist_scope_and_dedupe(self):
+        from update_rules import render
+        roots=("ai.meta.com","aidemos.meta.com","llama.com","meta.ai","metaaiusercontent.com","metaaivm.com","muse.ai","vibes.ai")
+        cfg=json.loads((ROOT/"scripts/rules.json").read_text())
+        source=next(x for x in cfg["sources"] if x["id"]=="Meta-AI")
+        for root in roots:
+            self.assertTrue(allowed(("host-suffix",root,None),source))
+            self.assertTrue(safe_for_group("AI","host-suffix",root))
+            self.assertIn("host-suffix, "+root+", 美国住宅",cfg["manual"]["AI"])
+            self.assertEqual(cfg["required_matches"][root],"AI")
+            self.assertEqual(cfg["required_policies"][root],"美国住宅")
+        for parent in ("meta.com","facebook.com","facebook.net","fb.com","fbcdn.net","instagram.com","cdninstagram.com","messenger.com","whatsapp.com","whatsapp.net","threads.net","threads.com"):
+            self.assertFalse(allowed(("host-suffix",parent,None),source))
+            self.assertFalse(safe_for_group("AI","host-suffix",parent))
+        for host in ("notmetaaivm.com","meta.ai.example.com","www.facebook.com"):
+            self.assertFalse(allowed(("host",host,None),source))
+        rules=normalize_group("AI",parse("host-suffix, metaaivm.com, proxy\nhost, hatch.metaaivm.com, direct\nhost-suffix, metaaivm.com, other"))
+        self.assertEqual(rules,{("host-suffix","metaaivm.com"):"美国住宅"})
+        payload=render("AI",rules)
+        self.assertIn("host-suffix, metaaivm.com, 美国住宅, via-interface=%TUN%",payload)
+        self.assertNotIn("hatch.metaaivm.com",payload)
+        self.assertEqual(cfg["required_matches"]["hatch.metaaivm.com"],"AI")
     def test_manual_network_policy(self):
         rows=parse("host, localhost, direct\nip6-cidr, ::/0, reject")
         self.assertEqual(normalize_group("Network",rows)[("ip6-cidr","::/0")],"reject")
