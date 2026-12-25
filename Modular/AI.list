@@ -3,9 +3,10 @@
 # 来源、适用范围与许可：Modular/SOURCES.txt
 # RULES: 156
 
-host, ai.google.dev, 美国住宅, via-interface=%TUN%
 host, aicode.clients.google.com, 美国住宅, via-interface=%TUN%
 host, aicode.clients6.google.com, 美国住宅, via-interface=%TUN%
+host, aicode.googleapis.com, 美国住宅, via-interface=%TUN%
+host, aida.googleapis.com, 美国住宅, via-interface=%TUN%
 host, alkalicore-pa.clients.google.com, 美国住宅, via-interface=%TUN%
 host, alkalicore-pa.clients6.google.com, 美国住宅, via-interface=%TUN%
 host, alkalimakersuite-pa.clients.google.com, 美国住宅, via-interface=%TUN%
@@ -38,8 +39,10 @@ host, forwarder.workos.com, 美国住宅, via-interface=%TUN%
 host, frontend-apps-multi-region.workos.com, 美国住宅, via-interface=%TUN%
 host, geminiweb-pa.clients.google.com, 美国住宅, via-interface=%TUN%
 host, geminiweb-pa.clients6.google.com, 美国住宅, via-interface=%TUN%
+host, generativelanguage.googleapis.com, 美国住宅, via-interface=%TUN%
 host, images.workoscdn.com, 美国住宅, via-interface=%TUN%
 host, js.intercomcdn.com, 美国住宅, via-interface=%TUN%
+host, labstailwind.pa.googleapis.com, 美国住宅, via-interface=%TUN%
 host, notebooklm-pa.googleapis.com, 美国住宅, via-interface=%TUN%
 host, notebooklm.googleapis.com, 美国住宅, via-interface=%TUN%
 host, o1158394.ingest.us.sentry.io, 美国住宅, via-interface=%TUN%
@@ -63,10 +66,9 @@ host, webchannel-alkalimakersuite-pa.clients.google.com, 美国住宅, via-inter
 host, webchannel-alkalimakersuite-pa.clients6.google.com, 美国住宅, via-interface=%TUN%
 host, workos.imgix.net, 美国住宅, via-interface=%TUN%
 host-suffix, ai.com, 美国住宅, via-interface=%TUN%
+host-suffix, ai.google.dev, 美国住宅, via-interface=%TUN%
 host-suffix, ai.meta.com, 美国住宅, via-interface=%TUN%
 host-suffix, ai.studio, 美国住宅, via-interface=%TUN%
-host-suffix, aicode.googleapis.com, 美国住宅, via-interface=%TUN%
-host-suffix, aida.googleapis.com, 美国住宅, via-interface=%TUN%
 host-suffix, aidemos.meta.com, 美国住宅, via-interface=%TUN%
 host-suffix, aistudio.google.com, 美国住宅, via-interface=%TUN%
 host-suffix, anthropic.com, 美国住宅, via-interface=%TUN%
@@ -108,7 +110,6 @@ host-suffix, gemini.google, 美国住宅, via-interface=%TUN%
 host-suffix, gemini.google.com, 美国住宅, via-interface=%TUN%
 host-suffix, gemini.gstatic.com, 美国住宅, via-interface=%TUN%
 host-suffix, generativeai.google, 美国住宅, via-interface=%TUN%
-host-suffix, generativelanguage.googleapis.com, 美国住宅, via-interface=%TUN%
 host-suffix, githubcopilot.com, 美国住宅, via-interface=%TUN%
 host-suffix, grok.com, 美国住宅, via-interface=%TUN%
 host-suffix, grok.x.com, 美国住宅, via-interface=%TUN%
@@ -118,7 +119,6 @@ host-suffix, hf.space, 美国住宅, via-interface=%TUN%
 host-suffix, host.livekit.cloud, 美国住宅, via-interface=%TUN%
 host-suffix, huggingface.co, 美国住宅, via-interface=%TUN%
 host-suffix, kiro.dev, 美国住宅, via-interface=%TUN%
-host-suffix, labstailwind.pa.googleapis.com, 美国住宅, via-interface=%TUN%
 host-suffix, llama.com, 美国住宅, via-interface=%TUN%
 host-suffix, lmstudio.ai, 美国住宅, via-interface=%TUN%
 host-suffix, lovable.app, 美国住宅, via-interface=%TUN%
